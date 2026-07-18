@@ -1,0 +1,12 @@
+{
+  "name": "litelab-commons-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:mobile": "node scripts/visual-check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.54.0"
+  }
+}
