@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://litelab-commons.github.io/sitemap.xml

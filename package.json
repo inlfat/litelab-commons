@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "seo": "node scripts/apply-seo.mjs",
     "check:mobile": "node scripts/visual-check.mjs"
   },
   "devDependencies": {
