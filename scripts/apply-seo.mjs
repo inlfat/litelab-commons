@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://litelab-commons.github.io";
 const generatedAt = new Date().toISOString().slice(0, 10);
+const analyticsBlock = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a407e01ef7944938b627c3b61b6370e"}'></script><!-- End Cloudflare Web Analytics -->`;
 
 const descriptions = {
   "": "LiteLab Commonsは、企業研修・自治体講座・学校授業で今日から使えるITリテラシー教材、ミニアプリ、訓練ツールを集めたオープンハブです。",
@@ -89,6 +90,9 @@ function applyMeta(file) {
     .replace(/\n\s*<meta name="twitter:card" content="[^"]*"\s*\/?>/gi, "");
 
   html = html.replace(/(<title>[\s\S]*?<\/title>)/i, `$1\n${seoBlock({ title, description, canonical })}`);
+  html = html
+    .replace(/\s*<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->/gi, "")
+    .replace(/<\/body>/i, `${analyticsBlock}\n</body>`);
   fs.writeFileSync(file, html, "utf8");
 }
 
@@ -109,5 +113,5 @@ fs.writeFileSync(path.join(root, "robots.txt"), robots, "utf8");
 
 fs.writeFileSync(path.join(root, ".nojekyll"), "", "utf8");
 
-console.log(`Updated SEO metadata for ${pages.length} pages.`);
+console.log(`Updated SEO metadata and Cloudflare Web Analytics for ${pages.length} pages.`);
 console.log(`Generated sitemap.xml and robots.txt on ${generatedAt}.`);
